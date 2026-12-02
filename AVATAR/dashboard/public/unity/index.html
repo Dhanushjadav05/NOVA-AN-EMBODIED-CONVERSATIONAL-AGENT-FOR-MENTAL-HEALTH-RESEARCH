@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity Web Player | AVATAR</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <style>
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #000;
+      }
+      #unity-container {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      #unity-canvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+      }
+      #unity-footer {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="unity-container">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-logo"></div>
+        <div id="unity-progress-bar-empty">
+          <div id="unity-progress-bar-full"></div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+    </div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/unity.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/unity.data",
+        frameworkUrl: buildUrl + "/unity.framework.js",
+        codeUrl: buildUrl + "/unity.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "AVATAR",
+        productVersion: "0.1.0",
+        showBanner: unityShowBanner,
+      };
+
+      document.querySelector("#unity-loading-bar").style.display = "block";
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+        }).then((unityInstance) => {
+          window.unityInstance = unityInstance;
+          document.querySelector("#unity-loading-bar").style.display = "none";
+
+          function sendToTarget(method, arg) {
+            var targets = ["avatar", "ConversationManager", "ConversationController"];
+            for (var i = 0; i < targets.length; i++) {
+              try {
+                if (arg !== undefined) {
+                  unityInstance.SendMessage(targets[i], method, arg);
+                } else {
+                  unityInstance.SendMessage(targets[i], method);
+                }
+              } catch (err) {}
+            }
+          }
+
+          window.addEventListener("message", function(e) {
+            if (!e.data) return;
+            try {
+              if (e.data.action === "set_mouth_amount") {
+                var amt = String(e.data.amount !== undefined ? e.data.amount : (e.data.mouthOpen || 0));
+                sendToTarget("SetMouthAmount", amt);
+                sendToTarget("SetMouthOpen", amt);
+              } else if (e.data.action === "set_mouth_cue" && e.data.cue) {
+                sendToTarget("SetMouthCue", e.data.cue);
+              } else if (e.data.action === "set_speaking") {
+                var spk = Number(e.data.speaking || 0);
+                sendToTarget("SetAvatarSpeaking", spk);
+                sendToTarget("SetSpeakingState", spk);
+                sendToTarget("SetSpeakingState", String(spk));
+              } else if (e.data.action === "speech_pulse") {
+                if (e.data.cue) {
+                  sendToTarget("SetMouthCue", e.data.cue);
+                } else if (e.data.amount !== undefined) {
+                  var pAmt = String(e.data.amount);
+                  sendToTarget("SetMouthAmount", pAmt);
+                  sendToTarget("SetMouthOpen", pAmt);
+                } else {
+                  sendToTarget("SetEmotion", e.data.emotion || "smile");
+                }
+              } else if (e.data.action === "reset_mouth") {
+                sendToTarget("ResetMouth");
+                sendToTarget("ResetMouthImmediate");
+                sendToTarget("SetMouthAmount", "0");
+              } else if (e.data.action === "play_turn" && e.data.turnJson) {
+                sendToTarget("PlayAvatarTurnDirect", e.data.turnJson);
+              } else if (e.data.action === "set_state" && e.data.state) {
+                sendToTarget("SetSessionState", e.data.state);
+              } else if (e.data.action === "init_session" && e.data.sessionId) {
+                sendToTarget("InitSessionFromDashboard", e.data.sessionId);
+              }
+            } catch (err) {
+              console.warn("[Unity iframe] Message dispatch failed:", err);
+            }
+          });
+
+          if (window.parent && window.parent.onNovaUnityReady) {
+            window.parent.onNovaUnityReady(unityInstance);
+          }
+          if (window.parent && window.parent.onNovaUnityEvent) {
+            window.parent.onNovaUnityEvent("avatar_ready", "online");
+          }
+        }).catch((message) => {
+          console.error("[Unity WebGL Error]", message);
+        });
+      };
+
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+start_time,end_time,duration_seconds,mean_deviation_deg,overlapping_speakers,overlapping_utterances
+6.433,6.767,0.333,12.13,No transcript overlap,Outside recorded transcript turns
+6.867,9.6,2.733,16.49,No transcript overlap,Outside recorded transcript turns
+10.067,13.3,3.233,11.71,No transcript overlap,Outside recorded transcript turns
+14.067,14.433,0.367,12.08,No transcript overlap,Outside recorded transcript turns
+14.9,15.5,0.6,11.56,No transcript overlap,Outside recorded transcript turns
+23.933,24.367,0.433,13.2,No transcript overlap,Outside recorded transcript turns
+24.5,25.067,0.567,11.98,No transcript overlap,Outside recorded transcript turns
+313.633,314.0,0.367,11.22,No transcript overlap,Outside recorded transcript turns
+475.2,475.7,0.5,14.2,Participant,no
+595.767,596.233,0.466,10.46,No transcript overlap,Outside recorded transcript turns
+599.867,600.5,0.633,11.36,No transcript overlap,Outside recorded transcript turns
+633.633,634.067,0.434,13.9,No transcript overlap,Outside recorded transcript turns
+636.3,637.2,0.9,13.01,No transcript overlap,Outside recorded transcript turns

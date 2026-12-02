@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: e8c09b606ce67df47b9386cc7bf53f19
+timeCreated: 1516472206
+licenseType: Store
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 109687
+  packageName: Leather Armchair (3 variations)
+  packageVersion: 1.0
+  assetPath: Assets/Leather Armchair/Prefabs/Armchair V3.prefab
+  uploadId: 225132

@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "soundFile": "test_tts.wav",
+    "duration": 2.0,
+    "lip_sync_available": true,
+    "generator": "acoustic_energy_analyzer"
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.24,
+      "value": "D"
+    },
+    {
+      "start": 0.24,
+      "end": 0.4,
+      "value": "E"
+    },
+    {
+      "start": 0.4,
+      "end": 0.72,
+      "value": "C"
+    },
+    {
+      "start": 0.72,
+      "end": 1.04,
+      "value": "A"
+    },
+    {
+      "start": 1.04,
+      "end": 2.0,
+      "value": "X"
+    }
+  ]
+}

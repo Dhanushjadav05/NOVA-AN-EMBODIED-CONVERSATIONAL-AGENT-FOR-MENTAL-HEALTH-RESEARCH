@@ -1,0 +1,29 @@
+{
+  "task": "DAIC-WOZ PHQ-8 binary classification",
+  "train_participants_used": 107,
+  "development_participants_used": 34,
+  "features": 64,
+  "train_label_distribution": {
+    "0": 77,
+    "1": 30
+  },
+  "development_label_distribution": {
+    "0": 23,
+    "1": 11
+  },
+  "accuracy": 0.5882352941176471,
+  "balanced_accuracy": 0.5533596837944664,
+  "f1_binary": 0.4166666666666667,
+  "confusion_matrix_labels_0_1": [
+    [
+      15,
+      8
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "warning": "Small development sample; metrics may be unstable. These results do not validate PTSD, anxiety, or stuttering detection.",
+  "development_auroc": 0.458498023715415
+}

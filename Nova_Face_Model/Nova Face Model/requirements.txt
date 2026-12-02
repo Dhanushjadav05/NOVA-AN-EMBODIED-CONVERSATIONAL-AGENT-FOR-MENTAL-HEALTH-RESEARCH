@@ -1,0 +1,13 @@
+# Production dependencies for Facial Expression & Behavior ML Pipeline
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+opencv-python>=4.9.0
+mediapipe>=0.10.14
+matplotlib>=3.8.0
+requests>=2.31.0
+tqdm>=4.66.0
+joblib>=1.3.2
+torch>=2.2.0
+rich>=13.7.0

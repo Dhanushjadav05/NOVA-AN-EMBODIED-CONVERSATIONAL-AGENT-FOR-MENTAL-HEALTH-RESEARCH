@@ -1,0 +1,26 @@
+{
+  "task": "PHQ8_Binary prediction from gaze and head-pose features",
+  "model": "Median imputation + StandardScaler + LogisticRegression",
+  "train_participants": 107,
+  "development_participants": 34,
+  "feature_count": 16,
+  "accuracy": 0.47058823529411764,
+  "balanced_accuracy": 0.46640316205533594,
+  "f1_class_1": 0.35714285714285715,
+  "auroc": 0.5612648221343873,
+  "confusion_matrix_labels_0_1": [
+    [
+      11,
+      12
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "development_class_counts": {
+    "0": 23,
+    "1": 11
+  },
+  "note": "Exploratory baseline only. Development set contains 15 participants; results are uncertain and do not represent clinical diagnostic performance."
+}

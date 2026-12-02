@@ -1,0 +1,69 @@
+{
+  "best_model_architecture": "LogisticRegression",
+  "selected_features": [
+    "AU01_r_mean",
+    "AU01_r_std",
+    "AU02_r_mean",
+    "AU02_r_std",
+    "AU02_r_active_ratio",
+    "AU05_r_vel_std",
+    "AU06_r_std",
+    "AU06_r_p90",
+    "AU06_r_max",
+    "AU10_r_max",
+    "AU10_r_vel_std",
+    "AU12_r_std",
+    "AU12_r_max",
+    "AU12_r_vel_std",
+    "AU17_r_mean",
+    "AU17_r_std",
+    "AU17_r_p90",
+    "AU17_r_max",
+    "AU17_r_active_ratio",
+    "AU20_r_active_ratio",
+    "AU20_r_vel_std",
+    "smile_intensity_peak",
+    "frown_to_smile_ratio",
+    "blink_ratio",
+    "Rx_std",
+    "Ry_mean",
+    "Ry_std",
+    "Ry_vel_std",
+    "Rz_std",
+    "Rz_vel_std",
+    "Tx_mean",
+    "Tx_vel_std",
+    "Ty_mean",
+    "head_speed_mean",
+    "head_stillness_ratio"
+  ],
+  "num_features_used": 35,
+  "validation_f1": 0.5384615384615384,
+  "validation_metrics": {
+    "LogisticRegression": {
+      "f1": 0.5384615384615384,
+      "bal_acc": 0.6394927536231885,
+      "auc": 0.681159420289855
+    },
+    "SupportVectorMachine": {
+      "f1": 0.48,
+      "bal_acc": 0.5978260869565217,
+      "auc": 0.39492753623188404
+    },
+    "RandomForest": {
+      "f1": 0.2608695652173913,
+      "bal_acc": 0.45108695652173914,
+      "auc": 0.4528985507246377
+    },
+    "GradientBoosting": {
+      "f1": 0.13333333333333333,
+      "bal_acc": 0.49818840579710144,
+      "auc": 0.4384057971014493
+    },
+    "NeuralNetwork": {
+      "f1": 0.2857142857142857,
+      "bal_acc": 0.4945652173913043,
+      "auc": 0.6268115942028986
+    }
+  }
+}

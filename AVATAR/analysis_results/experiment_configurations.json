@@ -1,0 +1,110 @@
+{
+  "audio_baseline": {
+    "script": "NOVA_Audio_Model/src/run_pipeline.py",
+    "model": "LogisticRegression",
+    "hyperparameters": {
+      "class_weight": "balanced",
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "preprocessing": "StandardScaler()",
+    "feature_count": 64,
+    "splits": {
+      "train_n": 107,
+      "dev_n": 34
+    }
+  },
+  "gaze_v1_baseline": {
+    "script": "NOVA_Gaze_Model/src/run_pipeline.py",
+    "model": "LogisticRegression",
+    "hyperparameters": {
+      "class_weight": null,
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "preprocessing": "SimpleImputer(median) + StandardScaler()",
+    "feature_count": 16,
+    "splits": {
+      "train_n": 107,
+      "dev_n": 34
+    }
+  },
+  "gaze_v2_participant_level": {
+    "script": "NOVA_Gaze_Model/src/train_gaze_v2.py",
+    "model": "LogisticRegression",
+    "hyperparameters": {
+      "class_weight": "balanced",
+      "C": 0.1,
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "preprocessing": "SimpleImputer(median) + StandardScaler()",
+    "feature_count": 87,
+    "splits": {
+      "train_n": 107,
+      "dev_n": 34,
+      "cv_folds": 5
+    }
+  },
+  "facial_model": {
+    "script": "Nova_Face_Model/Nova Face Model/run_pipeline.py",
+    "model": "LogisticRegression",
+    "hyperparameters": {
+      "penalty": "l2",
+      "C": 1.0,
+      "solver": "lbfgs",
+      "random_state": 42
+    },
+    "preprocessing": "StandardScaler()",
+    "feature_count": 35,
+    "splits": {
+      "train_n": 107,
+      "dev_n": 35,
+      "test_n": 47
+    }
+  },
+  "fusion_transformer": {
+    "script": "backend/src/train_fusion_transformer.py",
+    "model": "MultimodalFusionTransformer",
+    "hyperparameters": {
+      "d_model": 64,
+      "nhead": 4,
+      "num_encoder_layers": 2,
+      "dim_feedforward": 128,
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "epochs": 40,
+      "batch_size": 8
+    },
+    "feature_dimensions": {
+      "audio": 64,
+      "face": 35,
+      "gaze": 16
+    },
+    "splits": {
+      "train_n": 48,
+      "dev_n": 15
+    }
+  },
+  "rl_adaptive_questioning": {
+    "script": "backend/app/services/rl_question_service.py",
+    "algorithm": "Tabular Q-Learning",
+    "hyperparameters": {
+      "alpha": 0.1,
+      "gamma": 0.9,
+      "epsilon_training": 0.2,
+      "epsilon_inference": 0.1,
+      "episodes": 100,
+      "max_turns": 5
+    },
+    "reward_weights": {
+      "w_topic": 2.0,
+      "w_info": 1.5,
+      "w_engage": 1.0,
+      "w_repeat": 3.0,
+      "w_irrel": 1.0,
+      "w_safety": 10.0
+    }
+  }
+}

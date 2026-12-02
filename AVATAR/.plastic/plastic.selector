@@ -1,0 +1,4 @@
+repository "AVATAR/AVATAR@13469954118572@cloud"
+  path "/"
+    br "/main"
+    co "/main"

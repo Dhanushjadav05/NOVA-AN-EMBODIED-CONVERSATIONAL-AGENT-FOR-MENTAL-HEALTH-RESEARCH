@@ -1,0 +1,2 @@
+participant_id,event_id,start_time,end_time,duration_seconds,mean_gaze_deviation_deg,overlapping_speakers,overlapping_utterances
+300,1,7.233,8.767,1.533,19.498,,

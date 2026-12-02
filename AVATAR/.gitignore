@@ -1,0 +1,65 @@
+# ==============================================================================
+# NOVA Project .gitignore
+# ==============================================================================
+
+# Unity generated folders & files
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Unity generated solution/project files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+
+# OS Junk
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+
+# Python / Environment / Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets & Local Configurations
+.env
+backend/.env
+backend/.env.local
+
+# Runtime Data, SQLite databases, Session outputs
+backend/data/avatar.db
+backend/data/avatar.db-journal
+backend/data/avatar.db-wal
+backend/data/avatar.db-shm
+backend/data/sessions/
+backend/results/sessions/
+*.log
+
+# Explicitly ensure trained models are tracked and not ignored
+!backend/data/models/
+!backend/data/models/**
